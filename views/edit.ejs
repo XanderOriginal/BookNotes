@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Book</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <h1>Edit Book</h1>
+
+  <form action="/edit/<%= book.id %>" method="POST" class="book-form">
+  <label>Title</label>
+  <input type="text" name="title" value="<%= book.title %>" required>
+
+  <label>Author</label>
+  <input type="text" name="author" value="<%= book.author %>" required>
+
+  <label>ISBN</label>
+  <input type="text" name="isbn" value="<%= book.isbn %>">
+
+  <label>Rating (1–10)</label>
+  <input type="number" name="rating" min="1" max="10" value="<%= book.rating %>" required>
+
+  <label>Date Read</label>
+  <input type="date" name="date_read" value="<%= book.date_read.toLocaleDateString('en-CA') %>" required>
+
+  <label>Summary</label>
+  <textarea name="summary" rows="4"><%= book.summary %></textarea>
+
+  <button type="submit" class="btn">Save</button>
+</form>
+
+  <a href="/" class="back-link">← Back to List</a>
+</body>
+</html>

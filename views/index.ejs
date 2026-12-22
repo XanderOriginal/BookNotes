@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My books</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <h1>My Books</h1>
+
+    <a href="/new" class="btn btn-add">+ Add Book</a>
+    <form action="/" method="GET" class="sort-bar">
+        <label>Sort by:</label>
+        <select name="sort">
+            <option value="rating" <%= sort === "rating" ? "selected" : "" %>>Rating</option>
+            <option value="date_read" <%= sort === "date_read" ? "selected" : "" %>>Date</option>
+            <option value="title" <%= sort === "title" ? "selected" : "" %>>Title</option>
+        </select>
+
+        <select name="order">
+            <option value="desc" <%= order === "desc" ? "selected" : "" %>>Descending</option>
+            <option value="asc" <%= order === "asc" ? "selected" : "" %>>Ascending</option>
+        </select>
+
+        <button type="submit" class="btn">Sort</button>
+    </form>
+
+
+    <% books.forEach((book) => { %>
+        <div class="book">
+            <% if (book.isbn) { %>
+                <img class="book-cover" src="https://covers.openlibrary.org/b/isbn/<%= book.isbn %>-M.jpg" alt="<%= book.title %>">
+            <% } %>
+
+            <h2><%= book.title %></h2>
+            <p class="book-meta">Author: <%= book.author %></p>
+            <p class="book-meta">Rating: <%= book.rating %>/10</p>
+            <p class="book-meta">Date Read: <%= book.date_read ? book.date_read.toLocaleDateString("uk-UA") : "—" %></p>
+            <p class="book-summary"><%= book.summary %></p>
+
+            <div class="book-actions">
+                <a href="/edit/<%= book.id %>" class="btn btn-outline">Edit</a>
+                <form action="/delete/<%= book.id %>" method="POST">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    <% }); %>
+
+</body>
+</html>

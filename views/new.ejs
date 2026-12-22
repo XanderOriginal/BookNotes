@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Book</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <h1>Add Book</h1>
+
+  <form action="/add" method="POST" class="book-form">
+    <label>Title</label>
+    <input type="text" name="title" required>
+
+    <label>Author</label>
+    <input type="text" name="author" required>
+
+    <label>ISBN</label>
+    <input type="text" name="isbn">
+
+    <label>Rating (1–10)</label>
+    <input type="number" name="rating" min="1" max="10" required>
+
+    <label>Date Read</label>
+    <input type="date" name="date_read" required>
+
+    <label>Summary</label>
+    <textarea name="summary" rows="4"></textarea>
+
+    <button type="submit" class="btn">Add</button>
+  </form>
+
+  <a href="/" class="back-link">← Back to List</a>
+</body>
+</html>

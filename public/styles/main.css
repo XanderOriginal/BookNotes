@@ -1,0 +1,265 @@
+/* =========================================================
+   BookNotes: стилі
+   Палітра: блакитний, кремовий, пісочний, карамельний
+   ========================================================= */
+
+/* ---------- Кольори і загальні змінні ---------- */
+:root {
+  --sky: #bbdce5;      /* блакитний: шапка, фокус */
+  --cream: #eceedf;    /* кремовий: фон сторінки */
+  --sand: #d9c4b0;     /* пісочний: рамки */
+  --caramel: #cfab8d;  /* карамельний: акценти */
+
+  --ink: #3e3229;      /* темно-коричневий: основний текст */
+  --ink-soft: #6b5a4c; /* світліший текст: підписи */
+  --accent: #8a6446;   /* кнопки й посилання (контрастний до білого) */
+  --accent-dark: #6f4f36;
+  --danger: #a4524a;   /* кнопка видалення */
+  --white: #fffdf8;    /* фон карток і полів */
+
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(62, 50, 41, 0.08);
+  --shadow-hover: 0 8px 24px rgba(62, 50, 41, 0.14);
+}
+
+/* ---------- Основа ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* вміст по центру, максимум 860px ширини */
+  padding: 2rem max(1.25rem, calc((100% - 860px) / 2)) 4rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+/* ---------- Заголовки ---------- */
+h1 {
+  margin: 0 0 1.5rem;
+  padding: 1.75rem 2rem;
+  background: linear-gradient(135deg, var(--sky), #d4e9ee);
+  border-radius: var(--radius);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.25rem;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  margin: 0 0 0.35rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+/* ---------- Посилання ---------- */
+a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+/* Посилання "← Back to List" */
+.back-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+}
+
+/* ---------- Кнопки ---------- */
+/* .btn — базова кнопка; підходить і для <button>, і для <a> */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: var(--white);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+/* Кнопка "+ Add Book": трохи більша, з тінню */
+.btn-add {
+  margin-bottom: 1rem;
+  padding: 0.65rem 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+/* Контурна кнопка: Edit */
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* Контурна червонувата кнопка: Delete */
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ---------- Поля форм ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--sand);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px var(--sky);
+}
+
+textarea {
+  resize: vertical;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ---------- Панель сортування ---------- */
+.sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+}
+
+.sort-bar label {
+  margin: 0;
+}
+
+.sort-bar select {
+  width: auto;
+  min-width: 150px;
+}
+
+/* ---------- Форма додавання і редагування ---------- */
+.book-form {
+  padding: 1.5rem 2rem 2rem;
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.book-form .btn {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Картка книги ---------- */
+.book {
+  display: flow-root; /* щоб обкладинка (float) не вилазила за картку */
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-left: 6px solid var(--caramel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Обкладинка ліворуч, текст обтікає праворуч */
+.book-cover {
+  float: left;
+  width: 120px;
+  margin-right: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(62, 50, 41, 0.25);
+}
+
+/* Автор, рейтинг, дата */
+.book-meta {
+  margin: 0.2rem 0;
+  color: var(--ink-soft);
+}
+
+/* Короткий опис */
+.book-summary {
+  margin: 0.75rem 0 0;
+  color: var(--ink);
+}
+
+/* Рядок з кнопками Edit і Delete */
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* форма видалення не повинна додавати зайвих відступів */
+.book-actions form {
+  margin: 0;
+}
+
+/* ---------- Мобільні екрани ---------- */
+@media (max-width: 560px) {
+  h1 {
+    padding: 1.25rem;
+    font-size: 1.75rem;
+  }
+
+  .book-cover {
+    float: none;
+    display: block;
+    margin: 0 auto 1rem;
+  }
+
+  .book-form {
+    padding: 1.25rem;
+  }
+}
